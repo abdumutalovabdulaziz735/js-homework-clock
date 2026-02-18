@@ -51,8 +51,12 @@ let second = 0
 let minute = 0
 let hour = 0
 let middle = null
+let timer = false
 
 function stopWatch() {
+  if (timer == false) {
+    return
+  }
     second++
 
     if (second === 60) {
@@ -68,6 +72,9 @@ function stopWatch() {
     stopwatch__seconds.innerHTML = second,
     stopwatch__minutes.innerHTML = minute,
     stopwatch__hours.innerHTML = hour
+        middle = setTimeout(() => {
+          stopWatch()
+        }, 1000);
 
 
 }
@@ -75,16 +82,20 @@ function stopWatch() {
 stopwatch__btn.addEventListener('click',()=>{
 
     if (stopwatch__btn.innerHTML === 'start') {
-        middle = setInterval(stopWatch,1000)
+      timer = true
+         stopWatch()
         stopwatch__btn.innerHTML = 'stop'
+        
 
     }else if(stopwatch__btn.innerHTML === 'stop'){
-        clearInterval(middle)
+      timer = false
+        clearTimeout(middle)
         stopwatch__btn.innerHTML = 'reset'
 
 
     }else if(stopwatch__btn.innerHTML === 'reset'){
-        clearInterval(middle)
+      timer = false
+        clearTimeout(middle)
 
         second = 0
         minute = 0
